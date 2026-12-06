@@ -8,7 +8,8 @@
 
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dot-field-background.css">
 </head>
 
 <body>
@@ -17,9 +18,7 @@
         <div class="ambient-orb ambient-orb-one"></div>
         <div class="ambient-orb ambient-orb-two"></div>
         <div class="background-grid"></div>
-        <div class="background-dots">
-            <canvas class="dot-canvas"></canvas>
-        </div>
+        <dot-field-background aria-hidden="true"></dot-field-background>
         <div class="cursor-glow"></div>
     </div>
 
@@ -94,7 +93,8 @@
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <script src="js/dot-field-background.js"></script>
+    <script src="js/script.js"></script>
 
 </body>
 
