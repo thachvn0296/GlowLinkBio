@@ -5,6 +5,9 @@
             --text: #f5f5f5;
             --accent: #14b8a6;
             --border: rgba(255, 255, 255, 0.08);
+            --cursor-glow-core: rgba(20, 184, 166, 0.5);
+            --cursor-glow-edge: rgba(20, 184, 166, 0.12);
+            --dot-highlight-opacity: 0.85;
         }
 
         .light {
@@ -14,6 +17,9 @@
             --text: #111827;
             --accent: #0f766e;
             --border: rgba(15, 23, 42, 0.1);
+            --cursor-glow-core: rgba(20, 184, 166, 0.5);
+            --cursor-glow-edge: rgba(20, 184, 166, 0.12);
+            --dot-highlight-opacity: 0.95;
         }
 
         * {
@@ -25,12 +31,107 @@
             font-family: 'Segoe UI', sans-serif;
             background: var(--bg);
             color: var(--text);
+            position: relative;
+            isolation: isolate;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100dvh;
             padding: 20px;
             overflow: hidden;
+        }
+
+        .background-effects {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(20, 184, 166, 0.1), transparent 58%),
+                var(--bg);
+        }
+
+        .ambient-orb {
+            position: absolute;
+            width: clamp(280px, 42vw, 620px);
+            aspect-ratio: 1;
+            border-radius: 50%;
+            filter: blur(110px);
+            opacity: 0.15;
+            animation: ambientDrift 18s ease-in-out infinite alternate;
+        }
+
+        .ambient-orb-one {
+            top: -25%;
+            left: -12%;
+            background: #14b8a6;
+        }
+
+        .ambient-orb-two {
+            right: -15%;
+            bottom: -34%;
+            background: #2563eb;
+            animation-delay: -9s;
+        }
+
+        .background-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+            background-size: 56px 56px;
+            mask-image: radial-gradient(ellipse at center, #000 10%, transparent 82%);
+        }
+
+        .background-dots {
+            position: absolute;
+            inset: 0;
+            opacity: 0.55;
+            background-image: radial-gradient(circle, rgba(20, 184, 166, 0.3) 1px, transparent 1.5px);
+            background-size: 24px 24px;
+            mask-image: radial-gradient(ellipse at center, #000 5%, transparent 82%);
+        }
+
+        .dot-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: var(--dot-highlight-opacity);
+        }
+
+        .light .dot-canvas {
+            filter: brightness(0.55);
+        }
+
+        .cursor-glow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 540px;
+            height: 540px;
+            border-radius: 50%;
+            opacity: 0;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, var(--cursor-glow-core), var(--cursor-glow-edge) 34%, transparent 70%);
+            transition: opacity 0.35s ease;
+            will-change: transform;
+        }
+
+        .background-effects.is-active .cursor-glow {
+            opacity: 1;
+        }
+
+        @keyframes ambientDrift {
+            from {
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+
+            to {
+                transform: translate3d(8vw, 6vh, 0) scale(1.12);
+            }
         }
 
         .container {
@@ -51,6 +152,7 @@
         /* Neon border glow */
         .glass {
             position: relative;
+            z-index: 1;
             isolation: isolate;
             border-radius: 18px;
             padding: 0;
@@ -302,6 +404,7 @@
         /* Toggle */
         .toggle {
             position: absolute;
+            z-index: 1;
             top: 20px;
             right: 20px;
             cursor: pointer;
@@ -327,5 +430,15 @@
         @media (max-width: 480px) {
             .container {
                 padding: 10px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .ambient-orb {
+                animation: none;
+            }
+
+            .cursor-glow {
+                transition: opacity 0.35s ease;
             }
         }
